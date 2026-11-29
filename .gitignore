@@ -1,0 +1,25 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+
+# Bases locales y archivos auxiliares SQLite
+server/*.db
+server/*.db-*
+server/*.sqlite*
+server/datos.json
+
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archivos temporales y locales
+~$*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
