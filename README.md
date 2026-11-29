@@ -34,7 +34,8 @@ Es un prototipo académico local. El administrador puede restablecer contraseña
 
 - `src/main.jsx` y `src/style.css`: interfaz y navegación.
 - `server/index.js`: API, reglas de acceso y SQLite.
-- `Actividad_4.docx`: documento académico. Revisa la portada antes de entregar.
+- `Actividad_4_corregida.docx`: documento académico. Revisa la portada antes de entregar.
 
 Para GitHub, sube el contenido de esta carpeta, excepto lo excluido en `.gitignore`. La base local no se incluye en el repositorio; una instalación nueva genera sus propios datos de demostración mediante el fixture.
+
 
