@@ -1,41 +1,47 @@
 # Ruta Segura
 
-Prototipo académico de gestión de rutas logísticas: React, React Router, Axios, Node.js, Express, Swagger y SQLite.
+Prototipo académico de rutas logísticas. Incluye React, React Router y Axios; API Express con validaciones, autorización, manejo de errores y documentación OpenAPI; SQLite local o Turso (libSQL) como base persistente.
 
-## Ejecutar
+## Instalación y ejecución local
 
-Requiere Node.js 20.19+ o 22.12+. Abre una terminal en esta carpeta y ejecuta:
+Requiere Node.js 20.19+ o 22.12+ y npm. En la carpeta del proyecto ejecuta:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Abre http://localhost:5173. La documentación Swagger está en http://localhost:3001/api/docs. `npm run build` compila el front-end. Para detener el proyecto usa Ctrl+C. La base `server/rutas.db` se crea automáticamente y se excluye de Git. Al crear una base nueva, `server/fixture.js` carga datos ficticios: 24 rutas, 8 conductores, 8 vehículos y ejemplos de registros y entregas. El fixture solo se ejecuta al crear la base, por lo que reiniciar la aplicación no sobrescribe los datos existentes. Para volver a los ejemplos, detén el servidor y elimina o cambia de nombre solo `server/rutas.db`; se creará una nueva base al iniciar. Guarda una copia antes si deseas conservar tus cambios.
+Abre http://localhost:5173. La documentación interactiva de la API está en http://localhost:3001/api/docs y la comprobación de servicio en http://localhost:3001/api/health. El primer inicio crea `server/rutas.db` y carga 24 rutas, 8 conductores, 8 vehículos, 48 entregas y 72 registros ficticios. Los siguientes inicios conservan los datos. La base local está excluida de Git.
 
-## Cuentas de demostración
+## Acceso de demostración
 
-- Administrador: `admin`
-- Coordinador: `coordinador`
-- Conductor: `conductora`, asociada a Ana Rodríguez
-- Contraseña inicial de las tres cuentas: `RutaSegura2026!`
+Las cuentas de ejemplo son `admin`, `coordinador` y `conductora`; la contraseña inicial es `RutaSegura2026!`. Son credenciales públicas de muestra y la base contiene información ficticia: no se debe introducir información personal ni datos operativos reales. El administrador puede cambiar las contraseñas de las cuentas. Las sesiones se guardan en la base y vencen tras ocho horas.
 
-Son credenciales públicas de ejemplo para ejecución local y no deben usarse en producción. El administrador crea y activa o desactiva usuarios, el coordinador administra la operación, y el conductor consulta sus propias rutas y registra sus novedades. Las sesiones se almacenan en memoria y se pierden al reiniciar el servidor.
+## Pruebas y manejo de errores
 
-## Funcionalidad
+```sh
+npm test
+npm run build
+```
 
-Registro y edición de conductores y vehículos, habilitación de vehículos y consulta de disponibilidad por horario. Creación y edición de rutas, cambio de estado y comprobación de cruces de conductor y vehículo. Registro de entregas y paradas, cambio de estado de entrega y registro de inspecciones, incidencias y gastos. Las inspecciones críticas aparecen en el resumen del coordinador y administrador y en el historial. El administrador puede consultar actividad reciente. El servidor comprueba los permisos de acceso.
+La suite usa una base temporal independiente; no modifica la base local. Cubre autenticación, JSON inválido, validación de horarios y disponibilidad, acceso por rol, entregas, inspecciones y cierre de sesión. Las validaciones y los manejadores HTTP están en `server/app.js`; errores esperados responden JSON con código 400, 401, 403 o 404. Las transacciones de escritura protegen la validación y asignación de rutas. La documentación de casos y mediciones está en `docs/pruebas-y-rendimiento.md`.
 
-## Alcance y limitaciones
+## Despliegue con Vercel y Turso
 
-Es un prototipo académico local. El administrador puede restablecer contraseñas; no incluye recuperación autónoma, adjuntos de comprobantes, notificaciones externas, integración con servicios externos, trabajo sin conexión ni despliegue público. Las contraseñas se guardan con scrypt, pero faltan protecciones necesarias para operar públicamente, como HTTPS, limitación de intentos, gestión completa de sesiones, copias de seguridad probadas, administración de credenciales y revisión de seguridad. Las alertas críticas son visibles en la aplicación; no envían avisos por correo o mensajería. El proyecto no reemplaza el piloto, capacitación, aceptación y soporte que se plantearon como actividades de implantación.
+La interfaz y la API se despliegan en Vercel; Turso conserva la base de datos. `vercel.json` envía `/api/*` a la función Express y las rutas de React a `index.html`. Conecta una base Turso al proyecto y configura `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` en las variables privadas de Vercel. Las credenciales no deben guardarse en Git ni tener el prefijo público `VITE_`.
 
-## Estructura
+Una base Turso nueva requiere ejecutar una sola vez `npm run seed` en un entorno con esas variables configuradas. El comando se niega a poblar una base que ya contiene usuarios; no borra datos. No se deben copiar a Git las variables descargadas ni la base local. Después del despliegue, verifica `/api/health`, el inicio de sesión, la persistencia de una ruta y la navegación directa a `/rutas`.
 
-- `src/main.jsx` y `src/style.css`: interfaz y navegación.
-- `server/index.js`: API, reglas de acceso y SQLite.
-- `Actividad_4_corregida.docx`: documento académico. Revisa la portada antes de entregar.
+## Alcance
 
-Para GitHub, sube el contenido de esta carpeta, excepto lo excluido en `.gitignore`. La base local no se incluye en el repositorio; una instalación nueva genera sus propios datos de demostración mediante el fixture.
+El sistema es una demostración académica: no incluye recuperación autónoma de contraseña, notificaciones externas, adjuntos ni trabajo sin conexión. Antes de operar con datos reales se requiere limitar intentos de acceso, revisar amenazas, implantar protección y recuperación de cuentas, configurar respaldos, mejorar observabilidad y realizar pruebas de carga y aceptación. El acceso de muestra permite modificar datos de demostración.
 
+## Archivos
 
+- `src/`: interfaz React.
+- `server/app.js`: endpoints, validaciones, autorización y errores.
+- `server/db.js`, `server/fixture.js`: almacenamiento y datos ficticios.
+- `api/index.js`: entrada de la función en Vercel.
+- `tests/api.test.js`: pruebas automatizadas de la API.
+- `docs/pruebas-y-rendimiento.md`: evidencias y límites de medición.
+- `Actividad_4_corregida.docx`: documento académico con las correcciones.
