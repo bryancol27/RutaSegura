@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/api/(.*)","destination":"/api"},{"source":"/(.*)","destination":"/index.html"}]}
+{"buildCommand":"node server/seed-build.js && npm run build","rewrites":[{"source":"/api/(.*)","destination":"/api"},{"source":"/(.*)","destination":"/index.html"}]}

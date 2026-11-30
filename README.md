@@ -30,7 +30,7 @@ La suite usa una base temporal independiente; no modifica la base local. Cubre a
 
 La interfaz y la API se despliegan en Vercel; Turso conserva la base de datos. `vercel.json` envía `/api/*` a la función Express y las rutas de React a `index.html`. Conecta una base Turso al proyecto y configura `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` en las variables privadas de Vercel. Las credenciales no deben guardarse en Git ni tener el prefijo público `VITE_`.
 
-Una base Turso nueva requiere ejecutar una sola vez `npm run seed` en un entorno con esas variables configuradas. El comando se niega a poblar una base que ya contiene usuarios; no borra datos. No se deben copiar a Git las variables descargadas ni la base local. Después del despliegue, verifica `/api/health`, el inicio de sesión, la persistencia de una ruta y la navegación directa a `/rutas`.
+La compilación de producción ejecuta el fixture en una base Turso nueva. El comando `npm run seed` también puede ejecutarse manualmente en un entorno con esas variables configuradas; si ya hay usuarios, no cambia ni borra los datos. No se deben copiar a Git las variables descargadas ni la base local. Después del despliegue, verifica `/api/health`, el inicio de sesión, la persistencia de una ruta y la navegación directa a `/rutas`.
 
 ## Alcance
 

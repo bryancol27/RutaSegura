@@ -23,7 +23,7 @@ const schema=[
 `CREATE INDEX IF NOT EXISTS idx_entregas_ruta ON entregas(rutaId)`];
 let initPromise;
 export function initialize(){return initPromise ??= (async()=>{for(const sql of schema)await query(sql);const cols=await all('PRAGMA table_info(vehiculos)');if(!cols.some(c=>c.name==='disponible'))await query('ALTER TABLE vehiculos ADD COLUMN disponible INTEGER NOT NULL DEFAULT 1');})();}
-export async function seed(){await initialize();const exists=await one('SELECT COUNT(*) AS n FROM usuarios');if(Number(exists.n)>0)throw Error('La base ya contiene usuarios. No se modificarán los datos existentes.');const statements=[];const fake={prepare(sql){return {run(...args){statements.push({sql,args})}}},transaction(fn){return fn}};
+export async function seed(){await initialize();const exists=await one('SELECT COUNT(*) AS n FROM usuarios');if(Number(exists.n)>0)return {skipped:true,reason:'La base ya contiene usuarios; no se modificaron los datos existentes.'};const statements=[];const fake={prepare(sql){return {run(...args){statements.push({sql,args})}}},transaction(fn){return fn}};
 for(const c of [['c1','Ana Rodríguez'],['c2','Carlos Pérez']])statements.push({sql:'INSERT OR IGNORE INTO conductores VALUES (?,?)',args:c});
 for(const v of [['v1','ABC123'],['v2','XYZ456']])statements.push({sql:'INSERT OR IGNORE INTO vehiculos(id,placa) VALUES (?,?)',args:v});
 seedDemo(fake);
