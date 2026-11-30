@@ -31,3 +31,19 @@ La separación permite que el navegador reutilice archivos de bibliotecas en cac
 ## Despliegue
 
 El despliegue debe verificarse funcionalmente desde la URL pública: salud de la API, inicio de sesión, rutas, creación y persistencia de datos, navegación directa y respuesta a errores. No se registran resultados públicos hasta que el servicio esté realmente desplegado y probado.
+
+## Auditoría Lighthouse de la pantalla de acceso
+
+El 30 de noviembre de 2026 se evaluó una compilación de producción servida localmente con `vite preview`, utilizando Lighthouse 12.8.2 y Chrome en modo headless con perfil móvil y limitación simulada. Se trata de una ejecución de la pantalla de inicio de sesión, sin iniciar sesión ni medir consultas a la API; no representa la aplicación completa ni tráfico real.
+
+| Indicador | Antes | Después |
+| --- | ---: | ---: |
+| Rendimiento | 100/100 | 100/100 |
+| Accesibilidad | 91/100 | 100/100 |
+| Buenas prácticas | 96/100 | 100/100 |
+| SEO | 82/100 | 63/100 |
+| LCP | 1,5 s | 1,5 s |
+| Tiempo total de bloqueo | 0 ms | 0 ms |
+| CLS | 0 | 0 |
+
+Entre las mediciones se ajustó el contraste de la pantalla de acceso, se agregó favicon y descripción, y se incorporó `robots.txt` para solicitar que los buscadores no indexen esta demostración. La disminución de la calificación SEO corresponde a esa decisión de no indexar. Los resultados pueden variar por equipo y entorno. La auditoría pública y las pantallas autenticadas siguen pendientes de medición.
