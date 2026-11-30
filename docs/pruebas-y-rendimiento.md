@@ -47,3 +47,5 @@ El 30 de noviembre de 2026 se evaluó una compilación de producción servida lo
 | CLS | 0 | 0 |
 
 Entre las mediciones se ajustó el contraste de la pantalla de acceso, se agregó favicon y descripción, y se incorporó `robots.txt` para solicitar que los buscadores no indexen esta demostración. La disminución de la calificación SEO corresponde a esa decisión de no indexar. Los resultados pueden variar por equipo y entorno. La auditoría pública y las pantallas autenticadas siguen pendientes de medición.
+
+El 30 de noviembre de 2026, a las 18:09 (hora de Bogotá), se ejecutó además una medición Lighthouse 12.8.2 sobre la pantalla de acceso pública en Vercel, con Chrome headless, perfil móvil y limitación simulada: rendimiento 100/100, accesibilidad 100/100, buenas prácticas 100/100, SEO 63/100, LCP 1,3 s, tiempo de bloqueo 0 ms y CLS 0. SEO refleja que `robots.txt` desaconseja indexar la demostración. Es una medición aislada, no representa usuarios reales ni pantallas autenticadas, y puede variar según el entorno.
