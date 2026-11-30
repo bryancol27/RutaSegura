@@ -30,7 +30,7 @@ La separación permite que el navegador reutilice archivos de bibliotecas en cac
 
 ## Despliegue
 
-El despliegue debe verificarse funcionalmente desde la URL pública: salud de la API, inicio de sesión, rutas, creación y persistencia de datos, navegación directa y respuesta a errores. No se registran resultados públicos hasta que el servicio esté realmente desplegado y probado.
+El 30 de noviembre de 2026 se verificó https://ruta-segura-alpha.vercel.app/: la API respondió en `/api/health`, el administrador inició sesión, se consultaron las rutas iniciales, se creó una ruta ficticia y se comprobó su persistencia en una solicitud posterior. Una asignación con el mismo horario fue rechazada con 400, la navegación directa a `/rutas` respondió y el cierre de sesión tuvo éxito. Esta prueba no verifica escalamiento, seguridad integral ni disponibilidad futura. La ruta añadida como prueba permanece identificada en la base de demostración.
 
 ## Auditoría Lighthouse de la pantalla de acceso
 

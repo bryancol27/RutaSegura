@@ -2,6 +2,14 @@
 
 Prototipo académico de rutas logísticas. Incluye React, React Router y Axios; API Express con validaciones, autorización, manejo de errores y documentación OpenAPI; SQLite local o Turso (libSQL) como base persistente.
 
+## Aplicación publicada
+
+- Interfaz: https://ruta-segura-alpha.vercel.app/
+- API y Swagger: https://ruta-segura-alpha.vercel.app/api/docs
+- Salud del servicio: https://ruta-segura-alpha.vercel.app/api/health
+
+La versión pública es una demostración con datos ficticios y credenciales compartidas. Los cambios que hagan los visitantes afectan a la misma base de demostración; no ingreses datos personales ni reales.
+
 ## Instalación y ejecución local
 
 Requiere Node.js 20.19+ o 22.12+ y npm. En la carpeta del proyecto ejecuta:
