@@ -9,7 +9,8 @@
     "build": "node scripts/copy-swagger.js && vite build",
     "seed": "node server/seed.js",
     "test": "node --test tests",
-    "predev": "node scripts/copy-swagger.js"
+    "predev": "node scripts/copy-swagger.js",
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"server/**/*.js\""
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
+    "prettier": "^3.10.1",
     "vite": "^6.0.5"
   }
 }

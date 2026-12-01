@@ -32,7 +32,7 @@ npm test
 npm run build
 ```
 
-La suite usa una base temporal independiente; no modifica la base local. Cubre autenticación, JSON inválido, validación de horarios y disponibilidad, acceso por rol, entregas, inspecciones y cierre de sesión. Las validaciones y los manejadores HTTP están en `server/app.js`; errores esperados responden JSON con código 400, 401, 403 o 404. Las transacciones de escritura protegen la validación y asignación de rutas. La documentación de casos y mediciones está en `docs/pruebas-y-rendimiento.md`.
+La suite usa una base temporal independiente; no modifica la base local. Cubre autenticación, JSON inválido, validación de horarios y disponibilidad, acceso por rol, entregas, inspecciones y cierre de sesión. Las validaciones y los manejadores HTTP están en `server/routes/` y `server/services/`; los errores comunes se gestionan en `server/app.js`; errores esperados responden JSON con código 400, 401, 403 o 404. Las transacciones de escritura protegen la validación y asignación de rutas. La documentación de casos y mediciones está en `docs/pruebas-y-rendimiento.md`.
 
 ## Despliegue con Vercel y Turso
 
@@ -46,8 +46,13 @@ El sistema es una demostración académica: no incluye recuperación autónoma d
 
 ## Archivos
 
-- `src/`: interfaz React.
-- `server/app.js`: endpoints, validaciones, autorización y errores.
+- `src/main.jsx` y `src/App.jsx`: entrada, navegación y composición de la interfaz.
+- `src/pages/` y `src/components/`: pantallas y componentes reutilizables.
+- `src/context/`, `src/services/` y `src/utils/`: estado compartido, cliente HTTP y utilidades.
+- `server/app.js`: configuración de Express, registro de rutas y errores generales.
+- `server/routes/`: endpoints agrupados por funcionalidad.
+- `server/services/`: reglas de negocio y transacciones de rutas.
+- `server/lib/` y `server/docs/`: autorización, utilidades HTTP y especificación OpenAPI.
 - `server/db.js`, `server/fixture.js`: almacenamiento y datos ficticios.
 - `api/index.js`: entrada de la función en Vercel.
 - `tests/api.test.js`: pruebas automatizadas de la API.
